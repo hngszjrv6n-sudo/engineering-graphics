@@ -1,6 +1,7 @@
 import { renderSvg } from '../drawing/svg'
 import type { prepareDrawing, Ticket } from '../step-engine'
 import { ticket1 } from './1'
+import { ticket2 } from './2'
 import { ticket27 } from './27'
 import { sheet27 } from './27/sheet'
 type Frame = ReturnType<ReturnType<typeof prepareDrawing>['frame']>
@@ -22,5 +23,6 @@ function sheet(ticket:Ticket, frame: Frame, prefix:string) {
 }
 export const lessons:Record<number,Lesson> = {
   1:{ ticket:ticket1,sheet:(f,p)=>sheet(ticket1,f,p),intro:['Слева на плите два открытых паза, справа два круглых отверстия. Найдите на плане квадрат выступа и шестигранник, обращённый вершинами к торцам.','На главном виде широкое углубление переходит в круглый проход внутри плиты.'],milestones:[2,3,6]},
+  2:{ ticket:ticket2,sheet:(f,p)=>sheet(ticket2,f,p),intro:['На круглом основании четыре отверстия и два паза. В плане узкая полоса подходит слева к вершине треугольной стойки.','Сопоставьте эту полосу с наклонным ребром на главном виде. Внутри стойки расположен сквозной шестигранный канал.'],milestones:[3,4,7]},
   27:{ ticket:ticket27,sheet:sheet27,intro:['На главном виде видны плита и выступ. Штриховые линии показывают, как внутри плиты широкая полость переходит в узкий проход.','На виде сверху найдите шестигранник, центральную окружность и четыре угловых отверстия.'],milestones:[6,9,12]},
 }
