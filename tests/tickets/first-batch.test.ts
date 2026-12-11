@@ -7,8 +7,8 @@ import { catalog } from '../../src/tickets/catalog'
 const drawing=(id:number)=>prepareDrawing(lessons[id]!.ticket)
 const final=(id:number)=>{const d=drawing(id);return d.frame(d.last)}
 describe('Партия 1–2',()=>{
-  it('открывает только реализованные билеты',()=>expect(catalog.filter(x=>x.ready).map(x=>x.id)).toEqual([1,2,27]))
-  it.each([1,2])('все шаги № %i воспроизводятся при прямом выборе и возврате',id=>{
+  it('открывает только реализованные билеты',()=>expect(catalog.filter(x=>x.ready).map(x=>x.id)).toEqual(Object.values(lessons).map(l=>l.ticket.id).sort((a,b)=>a-b)))
+  it.each(Object.values(lessons).map(l=>l.ticket.id).filter(id=>id!==27))('все шаги № %i воспроизводятся при прямом выборе и возврате',id=>{
     const ticket=lessons[id]!.ticket,d=drawing(id),e=createEngine(ticket)
     expect(d.frame(0).visible.some(x=>x.view==='left')).toBe(false)
     for(let i=0;i<=d.last;i++){

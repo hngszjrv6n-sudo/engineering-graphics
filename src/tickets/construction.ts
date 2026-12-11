@@ -59,9 +59,9 @@ export function construction() {
     const p=(v:XY)=>point('top',v,name)
     target.push({kind:'arc',inputs:{center:p(c),start:p(a),end:p(b),ccw},output:{id,name,role:'visible',view:'top'}})
   }
-  function wave(id:string,a:XY,b:XY,c:XY,d:XY) {
-    const name='Граница местного разреза', p=(v:XY)=>point('left',v,name)
-    target.push({kind:'breakLine',inputs:{start:p(a),control1:p(b),control2:p(c),end:p(d)},output:{id,view:'left',role:'break',name}})
+  function wave(id:string,a:XY,b:XY,c:XY,d:XY,view:View='left') {
+    const name='Граница местного разреза', p=(v:XY)=>point(view,v,name)
+    target.push({kind:'breakLine',inputs:{start:p(a),control1:p(b),control2:p(c),end:p(d)},output:{id,view,role:'break',name}})
   }
   function step(id:string,title:string,goal:string,action:string,reason:string,check:string) {
     target=[]; steps.push({id,operations:target}); notes[id]={title,goal,action,reason,check}

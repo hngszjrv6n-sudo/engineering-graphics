@@ -59,8 +59,8 @@ export function Workspace({lesson}: {lesson:(typeof lessons)[number]}) {
             <div className="verify"><b><Icon name="check"/>Проверка</b>{note.check}</div>
           </> : <>
             {intro.map(text=><p key={text}>{text}</p>)}
-            <div className="milestones">{milestones.map((i,k)=><button key={i} onClick={()=>send({select:i})}>
-              <span>{i}</span>{['Вид слева','Профильный разрез','Фронтальный разрез А–А'][k]}<Icon name="forward"/></button>)}</div>
+            <div className="milestones">{milestones.map((i)=><button key={i} onClick={()=>send({select:i})}>
+              <span>{i}</span>{titles[i]}<Icon name="forward"/></button>)}</div>
           </>}
         </div>
       </aside>
