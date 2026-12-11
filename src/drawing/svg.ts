@@ -22,6 +22,14 @@ export function renderSvg(frame: Frame, scale: number, placement: Placement, pre
       return `<polygon ${attrs} fill="url(#${pattern}${current ? '-active' : ''})" points="${points}"/>`
     }
     const style = `stroke="${color}" stroke-width="${stroke}" stroke-dasharray="${dash}" fill="none"`
+    if (item.kind === 'arc') {
+      const {start,end,radius,large,ccw} = item.geometry
+      return `<path ${attrs} ${style} d="M${start.x} ${start.y} A${radius} ${radius} 0 ${Number(large)} ${Number(ccw)} ${end.x} ${end.y}"/>`
+    }
+    if (item.kind === 'breakLine') {
+      const {start,end,control1:a,control2:b} = item.geometry
+      return `<path ${attrs} ${style} d="M${start.x} ${start.y} C${a.x} ${a.y} ${b.x} ${b.y} ${end.x} ${end.y}"/>`
+    }
     if (item.kind === 'circle') {
       const { center, radius } = item.geometry
       return `<circle ${attrs} ${style} cx="${center.x}" cy="${center.y}" r="${radius}"/>`

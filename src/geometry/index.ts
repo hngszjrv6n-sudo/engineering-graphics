@@ -77,7 +77,20 @@ export function section(edges: readonly Segment[]): Section {
 }
 
 // Типы входов одной операции до разрешения ссылок движком шагов.
+export function circularArc(center: Point, start: Point, end: Point, ccw: boolean) {
+  const radius = Math.hypot(start.x-center.x, start.y-center.y)
+  const other = Math.hypot(end.x-center.x, end.y-center.y)
+  if (!Number.isFinite(radius+other) || radius === 0 || same(start,end) ||
+      Math.abs(radius-other) > 1e-8 * radius) throw new RangeError('Несогласованные концы дуги')
+  const a = Math.atan2(start.y-center.y, start.x-center.x)
+  const b = Math.atan2(end.y-center.y, end.x-center.x)
+  const span = ((ccw ? b-a : a-b) + 2*Math.PI) % (2*Math.PI)
+  return { start, end, radius, ccw, large: span > Math.PI }
+}
+
 type Construction =
+  | { kind: 'arc'; inputs: { center: string; start: string; end: string; ccw: boolean } }
+  | { kind: 'breakLine'; inputs: { start: string; control1: string; control2: string; end: string } }
   | { kind: 'point'; inputs: { x: string; y: string } }
   | { kind: 'circle'; inputs: { center: string; radius: string } }
   | { kind: 'extreme'; inputs: { source: string; axis: 'x' | 'y'; direction: -1 | 1 } }
@@ -90,6 +103,6 @@ export type GeometryOperation = Construction & {
     id: string
     name: string
     view: 'front' | 'top' | 'left'
-    role: 'reference' | 'visible' | 'hidden' | 'axis' | 'auxiliary' | 'material'
+    role: 'reference' | 'visible' | 'hidden' | 'axis' | 'auxiliary' | 'material' | 'break'
   }
 }

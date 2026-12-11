@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { lessons } from '../tickets/lesson'
 import { catalog } from '../tickets/catalog'
 import { ticket27 } from '../tickets/27'
 import { prepareDrawing } from '../step-engine'
@@ -33,20 +34,21 @@ function Catalog() {
     </a>
     <div className="row all"><h2>Все билеты</h2><span><Icon name="lock"/>В подготовке</span></div>
     <nav className="grid" aria-label="Все билеты">{catalog.map(({id,ready}) =>
-      ready ? <a key={id} href="#/27" aria-label="Билет 27, решение готово">{id}<Icon name="forward"/></a>
+      ready ? <a key={id} href={`#/${id}`} aria-label={`Билет ${id}, решение готово`}>{id}<Icon name="forward"/></a>
       : <span key={id} aria-label={`Билет ${id}, в подготовке`} aria-disabled="true">{String(id).padStart(2,'0')}<Icon name="lock"/></span>)}</nav>
   </main>
 }
 
 function App() {
   const [hash,setHash] = useState(location.hash)
-  const open = hash === '#/27'
+  const match = /^#\/(\d+)$/.exec(hash)
+  const open = match ? lessons[Number(match[1])] : undefined
   useEffect(() => {
     const change = () => { setHash(location.hash); window.scrollTo(0,0) }
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
-  useEffect(() => { document.title = (open ? 'Билет № 27' : 'Каталог билетов') + ' · Инженерная графика' }, [open])
+  useEffect(() => { document.title = (open ? 'Билет № ' + open.ticket.id : 'Каталог билетов') + ' · Инженерная графика' }, [open])
   return <>
     <header><div className="row bar">
       <a className="brand" href="#/">
@@ -57,7 +59,7 @@ function App() {
         </svg>Инженерная графика</a>
       <span className="course">Рубежный контроль № 2</span>
     </div></header>
-    {open ? <Workspace/> : <Catalog/>}
+    {open ? <Workspace key={open.ticket.id} lesson={open}/> : <Catalog/>}
   </>
 }
 

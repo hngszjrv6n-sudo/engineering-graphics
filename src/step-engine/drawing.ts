@@ -1,5 +1,5 @@
 import {
-  circle, extreme, leftProfile, point, section, segment,
+  circle, circularArc, extreme, leftProfile, point, section, segment,
   type Circle, type GeometryOperation, type Point, type Section, type Segment,
 } from '../geometry'
 
@@ -22,7 +22,7 @@ export type Ticket = {
   notes: Readonly<Record<string, Note>>
 }
 
-type Shapes = { point: Point; circle: Circle; segment: Segment; section: Section }
+type Shapes = { arc: ReturnType<typeof circularArc>; breakLine: {start: Point; control1: Point; control2: Point; end: Point}; point: Point; circle: Circle; segment: Segment; section: Section }
 type Element = {
   [K in keyof Shapes]: Output & { kind: K; geometry: Shapes[K] }
 }[keyof Shapes]
@@ -52,6 +52,10 @@ function construct(
   }
   const { kind, inputs } = op
   switch (kind) {
+    case 'arc':
+      return { ...out, kind, geometry: circularArc(read(inputs.center,'point'),read(inputs.start,'point'),read(inputs.end,'point'),inputs.ccw) }
+    case 'breakLine':
+      return { ...out, kind, geometry: { start: read(inputs.start,'point'), control1: read(inputs.control1,'point'), control2: read(inputs.control2,'point'), end: read(inputs.end,'point') } }
     case 'point':
       return { ...out, kind, geometry: point(parameter(inputs.x), parameter(inputs.y)) }
     case 'circle':

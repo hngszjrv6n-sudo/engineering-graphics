@@ -1,18 +1,17 @@
 import { useEffect, useMemo, useReducer, useState } from 'react'
 import { createPlayback } from './playback'
-import { ticket27 as ticket } from '../tickets/27'
-import { sheet27 } from '../tickets/27/sheet'
+import type { lessons } from '../tickets/lesson'
 import { Field } from './field'
 import { Icon } from './icon'
 
-const titles = ['Исходные проекции', ...ticket.steps.map(s => ticket.notes[s.id]!.title)]
-
-export function Workspace() {
+export function Workspace({lesson}: {lesson:(typeof lessons)[number]}) {
+  const {ticket,sheet,intro,milestones}=lesson
+  const titles = ['Исходные проекции', ...ticket.steps.map(s => ticket.notes[s.id]!.title)]
   const [, refresh] = useReducer(n => n+1, 0)
   const [player] = useState(() => createPlayback(ticket, 8000, refresh))
   const { step, last, playing, canNext, canBack, auxiliary } = player.state()
   const frame = useMemo(() => player.frame(), [player, step, auxiliary])
-  const svg = useMemo(() => sheet27(frame, 'work', true), [frame])
+  const svg = useMemo(() => sheet(frame, 'work', true), [frame,sheet])
   const { send } = player
   const note = frame.note
   useEffect(() => {
@@ -29,7 +28,7 @@ export function Workspace() {
   },[player,send])
   return <main className="work">
     <a className="return" href="#/"><Icon name="back"/>К каталогу</a>
-    <div className="row task"><h1>Билет № 27</h1>
+    <div className="row task"><h1>Билет № {ticket.id}</h1>
       <button className="result" onClick={()=>send('final')} disabled={!canNext}><Icon name="final"/>Итоговый чертёж</button></div>
     <p className="statement">{ticket.statement}</p>
     <details><summary><Icon name="info"/>Учебная реконструкция в условных единицах <Icon name="down"/></summary>
@@ -59,10 +58,9 @@ export function Workspace() {
             <p>{note.reason}</p>
             <div className="verify"><b><Icon name="check"/>Проверка</b>{note.check}</div>
           </> : <>
-            <p>На главном виде видны плита и выступ. Штриховые линии показывают, как внутри плиты широкая полость переходит в узкий проход.</p>
-            <p>На виде сверху найдите шестигранник, центральную окружность и четыре угловых отверстия.</p>
-            <div className="milestones">{[6,9,12].map(i=><button key={i} onClick={()=>send({select:i})}>
-              <span>{i}</span>{i===6?'Вид слева':i===9?'Профильный разрез':'Фронтальный разрез А–А'}<Icon name="forward"/></button>)}</div>
+            {intro.map(text=><p key={text}>{text}</p>)}
+            <div className="milestones">{milestones.map((i,k)=><button key={i} onClick={()=>send({select:i})}>
+              <span>{i}</span>{['Вид слева','Профильный разрез','Фронтальный разрез А–А'][k]}<Icon name="forward"/></button>)}</div>
           </>}
         </div>
       </aside>
