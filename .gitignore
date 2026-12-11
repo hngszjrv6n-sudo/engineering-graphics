@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+dist/
+.DS_Store
+/source/
+/docs/
+/prompts/
+/AGENTS.md
+/ARCHITECTURE.md
+/METHODOLOGY.md
+/PROJECT_PLAN.md
+/README_START_HERE.md
