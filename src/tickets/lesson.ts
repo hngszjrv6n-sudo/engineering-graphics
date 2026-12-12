@@ -7,6 +7,7 @@ import { ticket4 } from './4'
 import { ticket7, plateDepth, bossDepth } from './7'
 import { depthTransfer } from './7/transfer'
 import { ticket9, profileDepth } from './9'
+import { ticket12 } from './12'
 import { ticket27 } from './27'
 import { sheet27 } from './27/sheet'
 type Frame = ReturnType<ReturnType<typeof prepareDrawing>['frame']>
@@ -42,6 +43,14 @@ function sheet9(frame: Frame, prefix: string) {
   return sheet(ticket9,frame,prefix,3,4,'Главный вид с разрезом','Вид слева с разрезом',depth+height)
 }
 export const lessons:Record<number,Lesson> = {
+  12:{
+    ticket:ticket12,
+    sheet:(f,p)=>sheet(ticket12,f,p,5,3,'Фронтальный разрез А–А','Профильный разрез',
+      f.step===0 ? '' : depthTransfer(f.step===1 ? 40 : 26,244,f.step===1 ? 140 : 29,2)
+        + (f.step>=3 ? '<g fill="#005e8a" stroke="#005e8a" font-family="Arial,sans-serif" font-size="7" text-anchor="middle"><path d="M363 58v-4h26v4 M368 139v4h16v-4" fill="none"/><text x="376" y="51" stroke="none">13</text><text x="376" y="154" stroke="none">8 усл. ед.</text></g>' : '')),
+    intro:['Найдите на плане выступ с боковыми частями и две хорды внутри круглого устья. Для переноса используйте глубины плана и высоты главного вида.'],
+    milestones:[1,3,5],
+  },
   9:{
     ticket:ticket9,
     sheet:sheet9,
