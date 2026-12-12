@@ -81,7 +81,7 @@ chain('left', 'cut.profile.base', [[-mouth, plate], [-mouth, 0], [mouth, 0], [mo
 chain('left', 'cut.profile.tower', [[-halfDepth, plate], [-halfDepth, height], [halfDepth, height], [halfDepth, plate]], 'Наружный контур стойки')
 line('left', 'cut.profile.arris', [0, plate], [0, height], 'Ближнее ребро стойки')
 line('left', 'cut.profile.deckNear', [-mouth, plate], [2.7, plate], 'Верх основания на виде')
-line('left', 'cut.profile.deckFar', [hexDepth, plate], [mouth, plate], 'Кромки верха основания')
+line('left', 'cut.profile.deckFar', [band, plate], [mouth, plate], 'Кромки верха основания')
 line('left', 'cut.profile.bore', [hexDepth, 0], [hexDepth, height], 'Стенка прохода')
 line('left', 'cut.profile.corner', [5, 0], [5, height], 'Дальнее ребро шестигранника')
 line('left', 'cut.profile.side', [band, plate], [band, height], 'Сечение боковой грани стойки')
