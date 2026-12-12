@@ -4,12 +4,14 @@ import { ticket1 } from './1'
 import { ticket2 } from './2'
 import { ticket3 } from './3'
 import { ticket4 } from './4'
+import { ticket7, plateDepth, bossDepth } from './7'
+import { depthTransfer } from './7/transfer'
 import { ticket27 } from './27'
 import { sheet27 } from './27/sheet'
 type Frame = ReturnType<ReturnType<typeof prepareDrawing>['frame']>
 type Lesson = {ticket: Ticket; sheet:(f:Frame,prefix:string,compact:boolean)=>string; intro:readonly string[]; milestones:readonly number[]}
 
-function sheet(ticket:Ticket, frame: Frame, prefix:string, frontStep:number, profileStep:number, frontTitle="Фронтальный разрез А–А", profileTitle="Вид слева с разрезом") {
+function sheet(ticket:Ticket, frame: Frame, prefix:string, frontStep:number, profileStep:number, frontTitle="Фронтальный разрез А–А", profileTitle="Вид слева с разрезом", annotation='') {
   const scale=ticket.model.scale
   const placement={front:[153,136],top:[153,254],left:[376,136]} as const
   const labels=[['front',frame.step>=frontStep?frontTitle:'Главный вид',153,25],['left',frame.step===0?'':frame.step>=profileStep?profileTitle:'Вид слева',376,25],['top','Вид сверху',153,159]]
@@ -20,9 +22,16 @@ function sheet(ticket:Ticket, frame: Frame, prefix:string, frontStep:number, pro
     const {x,y}=item.geometry.start
     return `<text x="${153+scale*x}" y="${254-scale*y+10}">А</text>`
   }).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 350" role="img"><title>Билет № ${ticket.id} · Шаг ${frame.step}</title><g font-family="Arial,sans-serif" text-anchor="middle" fill="#344c62" font-size="7">${names}${marks}</g>${renderSvg(frame,scale,placement,prefix)}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 350" role="img"><title>Билет № ${ticket.id} · Шаг ${frame.step}</title><g font-family="Arial,sans-serif" text-anchor="middle" fill="#344c62" font-size="7">${names}${marks}</g>${renderSvg(frame,scale,placement,prefix)}${annotation}</svg>`
+}
+function sheet7(frame: Frame, prefix: string) {
+  const scale = ticket7.model.scale
+  const annotation = frame.step === 1 ? depthTransfer(plateDepth, 240, 140, scale)
+    : frame.step === 2 ? depthTransfer(bossDepth, 188, 35, scale) : ''
+  return sheet(ticket7, frame, prefix, 6, 4, 'Фронтальный разрез А–А', 'Вид слева с местным разрезом', annotation)
 }
 export const lessons:Record<number,Lesson> = {
+  7:{ticket:ticket7,sheet:sheet7,intro:['На плане найдите шестигранную стойку, круглое устье конуса и два ребра. На главном виде проследите стенки полости до нижней поверхности плиты.'],milestones:[1,4,6]},
   1:{ ticket:ticket1,sheet:(f,p)=>sheet(ticket1,f,p,5,3),intro:['Слева на плите два открытых паза, справа два круглых отверстия. Найдите на плане квадрат выступа и шестигранник, обращённый вершинами к торцам.','На главном виде широкое углубление переходит в круглый проход внутри плиты.'],milestones:[2,3,6]},
   2:{ ticket:ticket2,sheet:(f,p)=>sheet(ticket2,f,p,6,4),intro:['На круглом основании четыре отверстия и два паза. В плане узкая полоса подходит слева к вершине треугольной стойки.','Сопоставьте эту полосу с наклонным ребром на главном виде. Внутри стойки расположен сквозной шестигранный канал.'],milestones:[3,4,7]},
   3:{ ticket:ticket3,sheet:(f,p)=>sheet(ticket3,f,p,4,5,'Главный вид с разрезом','Вид слева с местным разрезом'),intro:['На виде сверху найдите шесть отверстий в шестигранной плите и две окружности усечённого конуса.','В центре видны круглая расточка и две параллельные хорды нижнего прохода. По главному виду определите высоту перехода между ними.'],milestones:[3,4,5]},
