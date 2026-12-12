@@ -6,6 +6,7 @@ import { ticket3 } from './3'
 import { ticket4 } from './4'
 import { ticket7, plateDepth, bossDepth } from './7'
 import { depthTransfer } from './7/transfer'
+import { ticket9, profileDepth } from './9'
 import { ticket27 } from './27'
 import { sheet27 } from './27/sheet'
 type Frame = ReturnType<ReturnType<typeof prepareDrawing>['frame']>
@@ -30,7 +31,23 @@ function sheet7(frame: Frame, prefix: string) {
     : frame.step === 2 ? depthTransfer(bossDepth, 188, 35, scale) : ''
   return sheet(ticket7, frame, prefix, 6, 4, 'Фронтальный разрез А–А', 'Вид слева с местным разрезом', annotation)
 }
+function sheet9(frame: Frame, prefix: string) {
+  const depth = frame.step === 1 ? depthTransfer(profileDepth, 240, 140, 2)
+    : frame.step > 1 ? depthTransfer(30, 197, 35, 2) : ''
+  const height = frame.step === 0 ? '' : `<g fill="#005e8a" font-family="Arial,sans-serif" font-size="7">
+    <path d="M458 116h3v20h-3${frame.step > 1 ? 'M458 56h3v60h-3' : ''}" fill="none" stroke="#005e8a"/>
+    <text transform="translate(468 132) rotate(-90)">10</text>
+    ${frame.step > 1 ? '<text transform="translate(468 106) rotate(-90)">30 усл. ед.</text>' : ''}
+  </g>`
+  return sheet(ticket9,frame,prefix,3,4,'Главный вид с разрезом','Вид слева с разрезом',depth+height)
+}
 export const lessons:Record<number,Lesson> = {
+  9:{
+    ticket:ticket9,
+    sheet:sheet9,
+    intro:['Сопоставьте два паза и четыре отверстия на плане. Шесть лучей в центре показывают рёбра пирамидальной полости.'],
+    milestones:[1,3,4],
+  },
   7:{ticket:ticket7,sheet:sheet7,intro:['На плане найдите шестигранную стойку, круглое устье конуса и два ребра. На главном виде проследите стенки полости до нижней поверхности плиты.'],milestones:[1,4,6]},
   1:{ ticket:ticket1,sheet:(f,p)=>sheet(ticket1,f,p,5,3),intro:['Слева на плите два открытых паза, справа два круглых отверстия. Найдите на плане квадрат выступа и шестигранник, обращённый вершинами к торцам.','На главном виде широкое углубление переходит в круглый проход внутри плиты.'],milestones:[2,3,6]},
   2:{ ticket:ticket2,sheet:(f,p)=>sheet(ticket2,f,p,6,4),intro:['На круглом основании четыре отверстия и два паза. В плане узкая полоса подходит слева к вершине треугольной стойки.','Сопоставьте эту полосу с наклонным ребром на главном виде. Внутри стойки расположен сквозной шестигранный канал.'],milestones:[3,4,7]},
